@@ -1,5 +1,7 @@
 # Software Coffee!
 
+![Software Coffee](media/GUI.png)
+
 A small, locally hosted Lean Coffee web app for up to ~10 participants.
 
 - No accounts, just a board code + display name
@@ -160,3 +162,5 @@ GET /api/boards/<board_id>/summary
 See app.py for details.
 
 ---
+
+_This one's for @Patater_
