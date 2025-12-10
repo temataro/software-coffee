@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Lean Coffee Lite</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}" />
+</head>
+<body>
+  <div class="container">
+    <section id="landing">
+      <h1>Lean Coffee Lite</h1>
+      <p class="subtitle">Locally hosted Lean Coffee board</p>
+
+      <div class="landing-panels">
+        <div class="panel">
+          <h2>Create board</h2>
+          <form id="create-board-form">
+            <label>
+              Board title
+              <input type="text" id="create-title" placeholder="Team Lean Coffee" required />
+            </label>
+            <label>
+              Your name
+              <input type="text" id="create-name" placeholder="Facilitator" required />
+            </label>
+
+            <div class="settings-row">
+              <label>
+                Timebox (min)
+                <input type="number" id="timebox-min" value="8" min="1" />
+              </label>
+              <label>
+                Extend (min)
+                <input type="number" id="extend-min" value="5" min="1" />
+              </label>
+              <label>
+                Votes / user
+                <input type="number" id="votes-per-user" value="3" min="1" />
+              </label>
+            </div>
+
+            <button type="submit">Create board</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <h2>Join board</h2>
+          <form id="join-board-form">
+            <label>
+              Board code
+              <input type="text" id="join-code" placeholder="ABC123" required />
+            </label>
+            <label>
+              Your name
+              <input type="text" id="join-name" placeholder="Your name" required />
+            </label>
+            <button type="submit">Join board</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section id="board" class="hidden">
+      <header class="board-header">
+        <div>
+          <h1 id="board-title"></h1>
+          <p>
+            Board code: <span id="board-id"></span>
+            <span id="board-role-badge" class="badge"></span>
+          </p>
+        </div>
+        <div class="board-meta">
+          <div id="user-name-display"></div>
+          <div id="participants"></div>
+        </div>
+      </header>
+
+      <section class="timer-section">
+        <div class="timer-info">
+          <div id="active-topic-title" class="active-topic-title">No active topic</div>
+          <div id="active-topic-desc" class="active-topic-desc"></div>
+        </div>
+        <div class="timer-controls">
+          <div id="timer-display">00:00</div>
+          <div class="timer-buttons">
+            <button id="btn-continue" type="button">Vote: Continue</button>
+            <button id="btn-stop" type="button">Vote: Stop</button>
+            <button id="btn-apply-votes" type="button" class="hidden">
+              Apply continue/stop votes
+            </button>
+          </div>
+          <div id="vote-summary" class="vote-summary"></div>
+        </div>
+      </section>
+
+      <section class="new-topic-section">
+        <form id="new-topic-form">
+          <input
+            type="text"
+            id="topic-title"
+            placeholder="Add a topic…"
+            required
+          />
+          <textarea
+            id="topic-desc"
+            rows="2"
+            placeholder="Optional description"
+          ></textarea>
+          <button type="submit">Add topic</button>
+        </form>
+      </section>
+
+      <section class="columns">
+        <div class="column">
+          <h2>To Discuss</h2>
+          <div id="col-to-discuss" class="topic-column"></div>
+        </div>
+        <div class="column">
+          <h2>Discussing</h2>
+          <div id="col-discussing" class="topic-column"></div>
+        </div>
+        <div class="column">
+          <h2>Discussed</h2>
+          <div id="col-discussed" class="topic-column"></div>
+        </div>
+      </section>
+
+      <section class="details-section">
+        <div class="details-panel">
+          <h3>Comments (active topic)</h3>
+          <div id="comments-list" class="comments-list"></div>
+          <form id="comment-form">
+            <textarea
+              id="comment-text"
+              rows="2"
+              placeholder="Add a comment for the active topic…"
+            ></textarea>
+            <button type="submit">Add comment</button>
+          </form>
+        </div>
+        <div class="details-panel">
+          <h3>Action items (active topic)</h3>
+          <div id="actions-list" class="actions-list"></div>
+          <form id="action-form">
+            <input
+              type="text"
+              id="action-text"
+              placeholder="Describe an action item…"
+            />
+            <select id="action-owner">
+              <option value="">(No owner)</option>
+            </select>
+            <button type="submit">Add action</button>
+          </form>
+        </div>
+      </section>
+    </section>
+  </div>
+
+  <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+

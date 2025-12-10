@@ -1,0 +1,391 @@
+:root {
+  --bg: #0b0b10;
+  --bg-panel: #141420;
+  --bg-panel-soft: #1b1b2b;
+  --accent: #6400ff;
+  --accent-soft: #6400ff20;
+  --border: #262637;
+  --text: #f6f6ff;
+  --text-muted: #aaaac7;
+  --danger: #ff4b6a;
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: radial-gradient(circle at top, #181830 0, #050510 60%);
+  color: var(--text);
+}
+
+body {
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px 40px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 8px;
+}
+
+.subtitle {
+  margin-top: 4px;
+  margin-bottom: 20px;
+  color: var(--text-muted);
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Landing */
+
+.landing-panels {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.panel {
+  flex: 1 1 280px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px 18px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+label {
+  display: block;
+  font-size: 0.85rem;
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
+}
+
+input[type="text"],
+input[type="number"],
+textarea,
+select {
+  width: 100%;
+  margin-top: 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--bg-panel-soft);
+  color: var(--text);
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button {
+  margin-top: 12px;
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 0 1px #ffffff15, var(--shadow-soft);
+  transition: transform 0.06s ease, box-shadow 0.06s ease, opacity 0.1s ease;
+}
+
+button.secondary {
+  background: var(--bg-panel-soft);
+  color: var(--text);
+  border: 1px solid var(--border);
+  box-shadow: none;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0 0 1px #ffffff20, 0 10px 24px rgba(0, 0, 0, 0.45);
+}
+
+button:active {
+  transform: translateY(0);
+  opacity: 0.85;
+}
+
+/* Settings row */
+
+.settings-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.settings-row > label {
+  flex: 1;
+}
+
+/* Board header */
+
+.board-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 14px 16px;
+  margin: 8px 0 16px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-soft);
+}
+
+.board-meta {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-left: 8px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+}
+
+.participants-list {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  font-size: 0.78rem;
+}
+
+/* Timer */
+
+.timer-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  padding: 10px 14px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+.timer-info {
+  flex: 2 1 280px;
+}
+
+.timer-controls {
+  flex: 1 1 220px;
+  text-align: right;
+}
+
+#timer-display {
+  font-variant-numeric: tabular-nums;
+  font-size: 1.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+.timer-buttons button {
+  margin-left: 4px;
+  margin-top: 4px;
+}
+
+.vote-summary {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.active-topic-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.active-topic-desc {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* New topic */
+
+.new-topic-section {
+  margin-bottom: 12px;
+}
+
+.new-topic-section form {
+  background: var(--bg-panel);
+  padding: 10px 12px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+}
+
+/* Columns */
+
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.column {
+  flex: 1 1 260px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 8px 10px 10px;
+}
+
+.column h2 {
+  font-size: 0.95rem;
+  margin-bottom: 8px;
+}
+
+.topic-column {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 380px;
+  overflow-y: auto;
+}
+
+/* Topic card */
+
+.topic-card {
+  background: var(--bg-panel-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 8px 10px;
+  font-size: 0.9rem;
+}
+
+.topic-title {
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.topic-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.topic-desc {
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.topic-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+}
+
+.topic-votes {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.topic-actions button {
+  margin-top: 0;
+  margin-left: 4px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+}
+
+/* Details section */
+
+.details-section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.details-panel {
+  flex: 1 1 260px;
+  background: var(--bg-panel);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 10px 12px;
+}
+
+.details-panel h3 {
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.comments-list,
+.actions-list {
+  max-height: 200px;
+  overflow-y: auto;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+}
+
+.comment-item,
+.action-item {
+  background: var(--bg-panel-soft);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 6px 8px;
+  margin-bottom: 6px;
+}
+
+.comment-header {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.comment-body {
+  font-size: 0.85rem;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .board-header,
+  .timer-section {
+    flex-direction: column;
+    text-align: left;
+  }
+
+  .board-meta {
+    text-align: left;
+  }
+
+  .timer-controls {
+    text-align: left;
+  }
+}
+
